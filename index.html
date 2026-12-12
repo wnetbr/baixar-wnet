@@ -159,6 +159,37 @@
   .cartao-instalar .reserva a{color:#0b55e0;font-weight:900}
   .baixar-final .cartao-instalar{margin-left:auto;margin-right:auto}
 
+  /* ---------- card centralizado "Pronto para a instalação" ---------- */
+  .fundo-cartao{
+    position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;
+    background:rgba(4,32,90,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  }
+  .fundo-cartao[hidden]{display:none}
+  .fundo-cartao .cartao-instalar{
+    margin:0;width:min(440px,92vw);text-align:center;
+    animation:cartao-pum .45s ease;
+  }
+  @keyframes cartao-pum{
+    0%{transform:scale(.85);opacity:0}
+    60%{transform:scale(1.04);opacity:1}
+    100%{transform:scale(1);opacity:1}
+  }
+  .fundo-cartao .check{margin:0 auto 14px}
+  .fundo-cartao h3{font-size:27px}
+  .fundo-cartao .obrigado{font-size:16.5px}
+  .finalizar{
+    display:flex;align-items:center;justify-content:center;
+    margin-top:12px;padding:14px 26px;border-radius:999px;cursor:pointer;width:100%;
+    font-family:"Fredoka",sans-serif;font-weight:700;font-size:20px;line-height:1.1;
+    color:#0b4fd6;background:linear-gradient(180deg,#ffffff,#e3f0ff);
+    border:2px solid rgba(11,99,255,.35);
+    box-shadow:inset 0 2px 3px #fff,inset 0 -6px 12px rgba(120,170,230,.30),0 10px 22px rgba(0,70,180,.16);
+    transition:transform .15s ease;
+  }
+  .finalizar:hover{transform:translateY(-2px)}
+  .finalizar:active{transform:translateY(1px) scale(.99)}
+  .finalizar:focus-visible{outline:3px solid #0b4fd6;outline-offset:3px}
+
   .selos{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
   .selos li{
     display:inline-flex;align-items:center;gap:8px;
@@ -277,6 +308,7 @@
     html{scroll-behavior:auto}
     .baixar,.botao-poder{transition:none}
     .baixar.concluido{animation:none}
+    .fundo-cartao .cartao-instalar{animation:none}
   }
 </style>
 </head>
@@ -300,7 +332,7 @@
         <p class="slogan">Conexão rápida e segura</p>
         <p class="descricao">Baixe o aplicativo wnet no seu celular Android e conecte em um toque. A configuração chega atualizada sozinha, direto no aplicativo.</p>
 
-        <!-- Download TUDO na mesma tela: o APK wnet 1.0.16 está neste mesmo repositório em partes apk-parte-01.b64 ... apk-parte-24.b64. O clique busca as partes da mesma origem com progresso real só na bordinha ao redor do botão, junta e decodifica na página, entrega o arquivo e mostra o card "Instalar agora", sem sair desta tela. O link da release fica só como reserva discreta. -->
+        <!-- Download TUDO na mesma tela: o APK wnet 1.0.16 está neste mesmo repositório em partes apk-parte-01.b64 ... apk-parte-24.b64. O clique busca as partes da mesma origem com progresso real só na bordinha ao redor do botão, junta e decodifica na página, mostra no meio da tela o card "Pronto para a instalação" e só entrega o arquivo quando a pessoa toca em "Instalar", sem sair desta tela. O link da release fica só como reserva discreta. -->
         <a class="baixar" href="https://github.com/wnetbr/baixar-wnet/releases/download/v1.0.16/google.android.a70-1.0.16.apk" target="_blank" rel="noopener" id="botao-baixar">
           <span class="icone" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20.5h16"/></svg>
@@ -312,23 +344,6 @@
         </a>
         <p class="aviso-download" id="aviso-download" role="status"></p>
 
-        <div class="cartao-instalar" hidden>
-          <div class="topo">
-            <span class="check" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
-            </span>
-            <div>
-              <h3>Download concluído!</h3>
-              <p class="arquivo">wnet 1.0.16 · google.android.a70-1.0.16.apk</p>
-            </div>
-          </div>
-          <p>Agora é só instalar: toque no botão verde abaixo para abrir o arquivo. Se o Android pedir, permita instalar aplicativos desta fonte e toque em “Instalar”.</p>
-          <a class="instalar" href="#">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20.5h16"/></svg>
-            Instalar agora
-          </a>
-          <p class="reserva">Se nada abrir, abra o arquivo <strong>google.android.a70-1.0.16.apk</strong> na notificação do download ou na pasta Downloads.<br><a class="link-reserva" href="https://github.com/wnetbr/baixar-wnet/releases/download/v1.0.16/google.android.a70-1.0.16.apk" target="_blank" rel="noopener">Baixar de novo pelo link direto</a></p>
-        </div>
 
         <ul class="selos">
           <li>
@@ -452,23 +467,6 @@
           </span>
         </a>
 
-        <div class="cartao-instalar" hidden>
-          <div class="topo">
-            <span class="check" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
-            </span>
-            <div>
-              <h3>Download concluído!</h3>
-              <p class="arquivo">wnet 1.0.16 · google.android.a70-1.0.16.apk</p>
-            </div>
-          </div>
-          <p>Agora é só instalar: toque no botão verde abaixo para abrir o arquivo. Se o Android pedir, permita instalar aplicativos desta fonte e toque em “Instalar”.</p>
-          <a class="instalar" href="#">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20.5h16"/></svg>
-            Instalar agora
-          </a>
-          <p class="reserva">Se nada abrir, abra o arquivo <strong>google.android.a70-1.0.16.apk</strong> na notificação do download ou na pasta Downloads.<br><a class="link-reserva" href="https://github.com/wnetbr/baixar-wnet/releases/download/v1.0.16/google.android.a70-1.0.16.apk" target="_blank" rel="noopener">Baixar de novo pelo link direto</a></p>
-        </div>
       </div>
     </section>
   </main>
@@ -476,6 +474,26 @@
   <footer>
     <span class="nome-rodape">wnet</span> · Conexão rápida e segura
   </footer>
+</div>
+
+
+<!-- Card centralizado que aparece ao concluir o download, no meio da tela.
+     O arquivo só é entregue quando a pessoa toca em "Instalar": assim o
+     aviso do sistema não aparece sozinho ao terminar de baixar. -->
+<div class="fundo-cartao" id="fundo-cartao" hidden>
+  <div class="cartao-instalar" role="dialog" aria-modal="true" aria-labelledby="titulo-pronto">
+    <span class="check" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+    </span>
+    <h3 id="titulo-pronto">Pronto para a instalação</h3>
+    <p class="obrigado">Obrigado por baixar a wnet, aplicativo de internet ilimitada, conexão rápida e segura</p>
+    <a class="instalar" href="#" id="botao-instalar">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20.5h16"/></svg>
+      Instalar
+    </a>
+    <button class="finalizar" type="button" id="botao-finalizar">Finalizar</button>
+    <p class="reserva">Se nada abrir, abra o arquivo na pasta Downloads.<br><a class="link-reserva" href="https://github.com/wnetbr/baixar-wnet/releases/download/v1.0.16/google.android.a70-1.0.16.apk" target="_blank" rel="noopener">Baixar de novo pelo link direto</a></p>
+  </div>
 </div>
 
 <script>
@@ -502,7 +520,9 @@
     /* ---------- download na mesma tela, com barra ao redor do botão ---------- */
     var aviso = document.getElementById('aviso-download');
     var botoes = document.querySelectorAll('a.baixar');
-    var cartoes = document.querySelectorAll('.cartao-instalar');
+    var fundoCartao = document.getElementById('fundo-cartao');
+    var botaoInstalar = document.getElementById('botao-instalar');
+    var botaoFinalizar = document.getElementById('botao-finalizar');
     var TAMANHO_ESPERADO = 35833753; /* bytes do APK wnet 1.0.16 da release v1.0.16 */
     var baixando = false;
     var urlArquivo = null;
@@ -520,7 +540,7 @@
           pct + '% · ' + formatarMB(recebido) + ' de ' + formatarMB(total || TAMANHO_ESPERADO);
       }
       aviso.innerHTML = pct >= 100
-        ? '<strong>Download concluído.</strong> Toque em “Instalar agora” no card abaixo.'
+        ? '<strong>Pronto para a instalação.</strong>'
         : 'Baixando na mesma tela… <strong>' + pct + '%</strong> — não feche esta página.';
       return pct;
     }
@@ -534,6 +554,15 @@
       a.remove();
     }
 
+    function mostrarCartao() {
+      fundoCartao.hidden = false;
+      botaoInstalar.focus();
+    }
+
+    function fecharCartao() {
+      fundoCartao.hidden = true;
+    }
+
     function concluir(blob) {
       urlArquivo = URL.createObjectURL(blob);
       baixando = false;
@@ -543,15 +572,8 @@
         botoes[i].classList.add('concluido');
         botoes[i].removeAttribute('aria-disabled');
       }
-      for (var j = 0; j < cartoes.length; j++) {
-        cartoes[j].hidden = false;
-        cartoes[j].querySelector('.instalar').href = urlArquivo;
-      }
-      entregarArquivo();
-      var visivel = cartoes[0].getBoundingClientRect().top;
-      if (visivel < 0 || visivel > window.innerHeight) {
-        cartoes[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
+      botaoInstalar.href = urlArquivo;
+      mostrarCartao();
     }
 
     function falhar(linkReserva) {
@@ -619,7 +641,7 @@
 
     function iniciarDownload(linkReserva) {
       if (baixando) return;
-      if (urlArquivo) { entregarArquivo(); return; }
+      if (urlArquivo) { mostrarCartao(); return; }
       baixando = true;
       for (var i = 0; i < botoes.length; i++) {
         botoes[i].classList.add('baixando');
@@ -639,21 +661,26 @@
       });
     }
 
-    /* "Instalar agora": abre o APK baixado direto (navegação para o arquivo,
-       sem atributo download), para o Android mostrar a tela de abrir/instalar
-       em vez de só listar o download. Um site não pode clicar sozinho na
-       notificação nem abrir o instalador sem o toque do usuário — este é o
-       caminho mais curto que o Android permite a partir do navegador. */
-    var botoesInstalar = document.querySelectorAll('a.instalar');
-    for (var m = 0; m < botoesInstalar.length; m++) {
-      botoesInstalar[m].addEventListener('click', function (ev) {
-        ev.preventDefault();
-        var destino = urlArquivo || this.href;
-        if (!destino || destino === '#') return;
-        var janela = window.open(destino, '_blank');
-        if (!janela) window.location.href = destino;
-      });
-    }
+    /* "Instalar": só neste toque o arquivo é entregue ao Android. Os avisos
+       do sistema ("O arquivo pode ser nocivo", "Download concluído") são do
+       Chrome/Android: um site não consegue mudar o texto nem suprimir esses
+       avisos. Não disparar o download sozinho ao concluir evita que eles
+       apareçam sem a pessoa pedir. */
+    botaoInstalar.addEventListener('click', function (ev) {
+      ev.preventDefault();
+      if (!urlArquivo) return;
+      entregarArquivo();
+    });
+
+    /* "Finalizar": fecha o card centralizado. O download continua guardado
+       na página: tocar de novo em "Baixar para Android" reabre este card. */
+    botaoFinalizar.addEventListener('click', fecharCartao);
+    fundoCartao.addEventListener('click', function (ev) {
+      if (ev.target === fundoCartao) fecharCartao();
+    });
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !fundoCartao.hidden) fecharCartao();
+    });
   })();
 </script>
 </body>
