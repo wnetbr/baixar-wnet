@@ -177,6 +177,7 @@
   .fundo-cartao .check{margin:0 auto 14px}
   .fundo-cartao h3{font-size:27px}
   .fundo-cartao .obrigado{font-size:16.5px}
+  button.instalar{border:0;cursor:pointer;width:100%;font-family:inherit}
   .finalizar{
     display:flex;align-items:center;justify-content:center;
     margin-top:12px;padding:14px 26px;border-radius:999px;cursor:pointer;width:100%;
@@ -399,7 +400,7 @@
           <li>
             <span class="numero" aria-hidden="true">2</span>
             <h3>Abra o arquivo baixado</h3>
-            <p>Toque na notificação do download ou abra o arquivo <strong>google.android.a70-1.0.16.apk</strong> na pasta Downloads.</p>
+            <p>Toque na notificação do download ou abra o arquivo <strong>wnet.apk</strong> na pasta Downloads.</p>
           </li>
           <li>
             <span class="numero" aria-hidden="true">3</span>
@@ -477,22 +478,30 @@
 </div>
 
 
-<!-- Card centralizado que aparece ao concluir o download, no meio da tela.
-     O arquivo só é entregue quando a pessoa toca em "Instalar": assim o
-     aviso do sistema não aparece sozinho ao terminar de baixar. -->
+<!-- Dois cards centralizados ao concluir o download, no meio da tela:
+     1) agradecimento, só com o botão "Continuar";
+     2) "Pronto para a instalação", só com o botão "Instalar".
+     O arquivo só é entregue quando a pessoa toca em "Instalar", com o
+     nome simples "wnet.apk": assim o aviso do sistema não aparece
+     sozinho ao terminar de baixar, nem como download duplicado. -->
 <div class="fundo-cartao" id="fundo-cartao" hidden>
-  <div class="cartao-instalar" role="dialog" aria-modal="true" aria-labelledby="titulo-pronto">
+  <div class="cartao-instalar" role="dialog" aria-modal="true" aria-labelledby="titulo-obrigado" id="cartao-obrigado">
+    <span class="check" aria-hidden="true">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
+    </span>
+    <h3 id="titulo-obrigado">Obrigado por baixar a wnet</h3>
+    <p class="obrigado">Obrigado por baixar a wnet, aplicativo de internet ilimitada, conexão rápida e segura</p>
+    <button class="instalar" type="button" id="botao-continuar">Continuar</button>
+  </div>
+  <div class="cartao-instalar" role="dialog" aria-modal="true" aria-labelledby="titulo-pronto" id="cartao-pronto" hidden>
     <span class="check" aria-hidden="true">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
     </span>
     <h3 id="titulo-pronto">Pronto para a instalação</h3>
-    <p class="obrigado">Obrigado por baixar a wnet, aplicativo de internet ilimitada, conexão rápida e segura</p>
     <a class="instalar" href="#" id="botao-instalar">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20.5h16"/></svg>
       Instalar
     </a>
-    <button class="finalizar" type="button" id="botao-finalizar">Finalizar</button>
-    <p class="reserva">Se nada abrir, abra o arquivo na pasta Downloads.<br><a class="link-reserva" href="https://github.com/wnetbr/baixar-wnet/releases/download/v1.0.16/google.android.a70-1.0.16.apk" target="_blank" rel="noopener">Baixar de novo pelo link direto</a></p>
   </div>
 </div>
 
@@ -522,7 +531,9 @@
     var botoes = document.querySelectorAll('a.baixar');
     var fundoCartao = document.getElementById('fundo-cartao');
     var botaoInstalar = document.getElementById('botao-instalar');
-    var botaoFinalizar = document.getElementById('botao-finalizar');
+    var botaoContinuar = document.getElementById('botao-continuar');
+    var cartaoObrigado = document.getElementById('cartao-obrigado');
+    var cartaoPronto = document.getElementById('cartao-pronto');
     var TAMANHO_ESPERADO = 35833753; /* bytes do APK wnet 1.0.16 da release v1.0.16 */
     var baixando = false;
     var urlArquivo = null;
@@ -548,15 +559,18 @@
     function entregarArquivo() {
       var a = document.createElement('a');
       a.href = urlArquivo;
-      a.download = 'google.android.a70-1.0.16.apk';
+      a.download = 'wnet.apk';
       document.body.appendChild(a);
       a.click();
       a.remove();
     }
 
     function mostrarCartao() {
+      /* sempre volta para a primeira tela: agradecimento + "Continuar" */
+      cartaoPronto.hidden = true;
+      cartaoObrigado.hidden = false;
       fundoCartao.hidden = false;
-      botaoInstalar.focus();
+      botaoContinuar.focus();
     }
 
     function fecharCartao() {
@@ -672,9 +686,13 @@
       entregarArquivo();
     });
 
-    /* "Finalizar": fecha o card centralizado. O download continua guardado
-       na página: tocar de novo em "Baixar para Android" reabre este card. */
-    botaoFinalizar.addEventListener('click', fecharCartao);
+    /* "Continuar": sai do card de agradecimento e mostra o segundo card,
+       "Pronto para a instalação", com o botão "Instalar". */
+    botaoContinuar.addEventListener('click', function () {
+      cartaoObrigado.hidden = true;
+      cartaoPronto.hidden = false;
+      botaoInstalar.focus();
+    });
     fundoCartao.addEventListener('click', function (ev) {
       if (ev.target === fundoCartao) fecharCartao();
     });
