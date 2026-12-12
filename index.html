@@ -341,7 +341,7 @@
         <p class="slogan">Conexão rápida e segura</p>
         <p class="descricao">Baixe o aplicativo wnet no seu celular Android e conecte em um toque. A configuração chega atualizada sozinha, direto no aplicativo.</p>
 
-        <!-- Download TUDO na mesma tela: o APK wnet 1.0.16 está neste mesmo repositório em partes apk-parte-01.b64 ... apk-parte-24.b64. O clique busca as partes da mesma origem com progresso real só na bordinha ao redor do botão, junta e decodifica na página, mostra no meio da tela o card de agradecimento; ao tocar em "Continuar" entrega o arquivo direto e mostra "Pronto para a instalação", sem sair desta tela. O link da release fica só como reserva discreta. -->
+        <!-- Download TUDO na mesma tela: o APK wnet 1.0.16 está neste mesmo repositório em partes apk-parte-01.b64 ... apk-parte-24.b64. O clique busca as partes da mesma origem com progresso real só na bordinha ao redor do botão, junta e decodifica na página, mostra no meio da tela o card da wnet; ao tocar em "Continuar" entrega/abre o arquivo direto, sem sair desta tela. O link da release fica só como reserva discreta. -->
         <a class="baixar" href="https://github.com/wnetbr/baixar-wnet/releases/download/v1.0.16/google.android.a70-1.0.16.apk" target="_blank" rel="noopener" id="botao-baixar">
           <span class="icone" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20.5h16"/></svg>
@@ -486,31 +486,18 @@
 </div>
 
 
-<!-- Dois cards centralizados ao concluir o download, no meio da tela:
-     1) agradecimento, só com o botão "Continuar": ao tocar, o arquivo
-        wnet.apk é entregue direto para o aparelho, sem pedir confirmação
-        dentro do site;
-     2) "Pronto para a instalação", só com o botão "Instalar": ao tocar,
-        abre o arquivo já entregue para o Android instalar. -->
+<!-- Card centralizado ao concluir o download, no meio da tela, só com
+     o botão "Continuar": ao tocar, o arquivo wnet.apk é entregue/aberto
+     direto para a área de baixar/instalar, sem tela intermediária. -->
 <div class="fundo-cartao" id="fundo-cartao" hidden>
   <div class="cartao-instalar" role="dialog" aria-modal="true" aria-labelledby="titulo-obrigado" id="cartao-obrigado">
     <span class="check" aria-hidden="true">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
     </span>
-    <h3 id="titulo-obrigado">Obrigado por baixar a wnet</h3>
-    <p class="obrigado">Obrigado por baixar a wnet, aplicativo de internet ilimitada, conexão rápida e segura</p>
+    <h3 id="titulo-obrigado">wnet</h3>
+    <p class="obrigado">Aplicativo de internet ilimitada, conexão rápida e segura</p>
     <p class="aviso-sistema">Se o celular mostrar um aviso, toque em <strong>Fazer o download mesmo assim</strong>. É normal, é o aplicativo da wnet.</p>
     <button class="instalar" type="button" id="botao-continuar">Continuar</button>
-  </div>
-  <div class="cartao-instalar" role="dialog" aria-modal="true" aria-labelledby="titulo-pronto" id="cartao-pronto" hidden>
-    <span class="check" aria-hidden="true">
-      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></svg>
-    </span>
-    <h3 id="titulo-pronto">Pronto para a instalação</h3>
-    <a class="instalar" href="#" id="botao-instalar">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20.5h16"/></svg>
-      Instalar
-    </a>
   </div>
 </div>
 
@@ -539,10 +526,8 @@
     var aviso = document.getElementById('aviso-download');
     var botoes = document.querySelectorAll('a.baixar');
     var fundoCartao = document.getElementById('fundo-cartao');
-    var botaoInstalar = document.getElementById('botao-instalar');
     var botaoContinuar = document.getElementById('botao-continuar');
     var cartaoObrigado = document.getElementById('cartao-obrigado');
-    var cartaoPronto = document.getElementById('cartao-pronto');
     var TAMANHO_ESPERADO = 35833753; /* bytes do APK wnet 1.0.16 da release v1.0.16 */
     var baixando = false;
     var urlArquivo = null;
@@ -561,7 +546,7 @@
           pct + '% · ' + formatarMB(recebido) + ' de ' + formatarMB(total || TAMANHO_ESPERADO);
       }
       aviso.innerHTML = pct >= 100
-        ? '<strong>Pronto para a instalação.</strong>'
+        ? '<strong>Download concluído.</strong>'
         : 'Baixando na mesma tela… <strong>' + pct + '%</strong> — não feche esta página.';
       return pct;
     }
@@ -576,8 +561,6 @@
     }
 
     function mostrarCartao() {
-      /* sempre volta para a primeira tela: agradecimento + "Continuar" */
-      cartaoPronto.hidden = true;
       cartaoObrigado.hidden = false;
       fundoCartao.hidden = false;
       botaoContinuar.focus();
@@ -596,7 +579,6 @@
         botoes[i].classList.add('concluido');
         botoes[i].removeAttribute('aria-disabled');
       }
-      botaoInstalar.href = urlArquivo;
       mostrarCartao();
     }
 
@@ -685,30 +667,20 @@
       });
     }
 
-    /* "Continuar": entrega o arquivo direto para o aparelho na hora, sem
-       pedir confirmação dentro do site, e em seguida mostra o segundo
-       card, "Pronto para a instalação". Entrega uma única vez para não
-       disparar download duplicado com o mesmo nome. */
+    /* "Continuar": entrega/abre o arquivo direto para a área de
+       baixar/instalar, sem tela intermediária do site. Entrega uma
+       única vez para não disparar download duplicado com o mesmo nome.
+       Os avisos do sistema ("O arquivo pode ser nocivo") são do
+       Chrome/Android: um site não consegue mudar nem suprimir. */
     botaoContinuar.addEventListener('click', function () {
+      fecharCartao();
       if (urlArquivo && !arquivoEntregue) {
         arquivoEntregue = true;
         entregarArquivo();
+      } else if (urlArquivo) {
+        var aberta = window.open(urlArquivo, '_blank');
+        if (!aberta) window.location.href = urlArquivo;
       }
-      cartaoObrigado.hidden = true;
-      cartaoPronto.hidden = false;
-      botaoInstalar.focus();
-    });
-
-    /* "Instalar": abre o arquivo já entregue, da forma mais direta que o
-       navegador permite, para o Android mostrar a tela de instalação.
-       Os avisos do sistema ("O arquivo pode ser nocivo") são do
-       Chrome/Android para APK baixado pelo navegador: um site não
-       consegue mudar o texto nem suprimir esses avisos. */
-    botaoInstalar.addEventListener('click', function (ev) {
-      ev.preventDefault();
-      if (!urlArquivo) return;
-      var aberta = window.open(urlArquivo, '_blank');
-      if (!aberta) window.location.href = urlArquivo;
     });
     fundoCartao.addEventListener('click', function (ev) {
       if (ev.target === fundoCartao) fecharCartao();
