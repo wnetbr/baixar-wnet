@@ -298,6 +298,11 @@
   footer{margin-top:48px;text-align:center;font-weight:800;color:#5b7cab;font-size:15px}
   footer .nome-rodape{font-family:"Fredoka",sans-serif;font-weight:700;color:#0b4fd6;font-size:19px}
 
+
+  .aviso-instagram{display:none;margin:0 0 22px;padding:16px 18px;border-radius:18px;background:#fff;color:#0b2a6b;box-shadow:0 10px 28px rgba(3,40,120,.22);text-align:left}
+  .aviso-instagram strong{display:block;font-size:17px;margin-bottom:6px}
+  .aviso-instagram p{margin:0 0 12px;line-height:1.45}
+  .aviso-instagram a{display:inline-block;background:#0b55e0;color:#fff;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:999px}
   @media (max-width:860px){
     .hero{grid-template-columns:1fr;gap:40px;padding-top:38px;text-align:center}
     .hero .logo-w{margin-left:auto;margin-right:auto}
@@ -330,9 +335,15 @@
       <div class="nome">wnet</div>
       <div class="slogan-mini">Conexão rápida e segura</div>
     </div>
-    <div class="versao">Versão 1.0.16 · Android</div>
+    <div class="versao">Versão 1.0.19 · Android</div>
   </header>
 
+
+  <div class="aviso-instagram" id="aviso-instagram" role="alert">
+    <strong>Você está no Instagram</strong>
+    <p>O Instagram pode bloquear o download do aplicativo aqui dentro. Toque no botão abaixo para abrir esta página no Chrome e baixar. Se não abrir, toque nos <strong>três pontinhos (⋯)</strong> no canto superior e escolha <strong>“Abrir no navegador”</strong>.</p>
+    <a href="intent://wnetbr.github.io/baixar-wnet/#Intent;scheme=https;package=com.android.chrome;end">Abrir no Chrome para baixar</a>
+  </div>
   <main>
     <div class="hero">
       <div>
@@ -341,14 +352,14 @@
         <p class="slogan">Conexão rápida e segura</p>
         <p class="descricao">Baixe o aplicativo wnet no seu celular Android e conecte em um toque. A configuração chega atualizada sozinha, direto no aplicativo.</p>
 
-        <!-- Download TUDO na mesma tela: o APK wnet 1.0.16 está neste mesmo repositório em partes apk-parte-01.b64 ... apk-parte-24.b64. O clique busca as partes da mesma origem com progresso real só na bordinha ao redor do botão, junta e decodifica na página, mostra no meio da tela o card da wnet; ao tocar em "Continuar" entrega/abre o arquivo direto, sem sair desta tela. O link da release fica só como reserva discreta. -->
-        <a class="baixar" href="https://github.com/wnetbr/baixar-wnet/releases/download/v1.0.16/google.android.a70-1.0.16.apk" target="_blank" rel="noopener" id="botao-baixar">
+        <!-- Download TUDO na mesma tela: o APK wnet 1.0.19 está neste mesmo repositório em partes apk119-parte-01.b64 ... apk119-parte-25.b64. O clique busca as partes da mesma origem com progresso real só na bordinha ao redor do botão, junta e decodifica na página, mostra no meio da tela o card da wnet; ao tocar em "Continuar" entrega/abre o arquivo direto, sem sair desta tela.  -->
+        <a class="baixar" href="#baixar" target="_blank" rel="noopener" id="botao-baixar">
           <span class="icone" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20.5h16"/></svg>
           </span>
           <span>
             <span class="titulo">Baixar para Android</span>
-            <span class="detalhe" style="display:block">1.0.16 · 34,2 MB · APK</span>
+            <span class="detalhe" style="display:block">1.0.19 · 34,4 MB · APK</span>
           </span>
         </a>
         <p class="aviso-download" id="aviso-download" role="status"></p>
@@ -464,15 +475,15 @@
       <div class="cartao baixar-final">
         <div class="logo-w" aria-hidden="true">W</div>
         <h2 id="titulo-baixar-final">Baixe agora a wnet</h2>
-        <p>Versão 1.0.16 para Android, 34,2 MB. Depois de instalar, é só abrir e tocar em “Conectar”.</p>
-        <!-- Mesmo link da release v1.0.16 do APK wnet 1.0.16 do botão principal. -->
-        <a class="baixar" href="https://github.com/wnetbr/baixar-wnet/releases/download/v1.0.16/google.android.a70-1.0.16.apk" target="_blank" rel="noopener">
+        <p>Versão 1.0.19 para Android, 34,4 MB. Depois de instalar, é só abrir e tocar em “Conectar”.</p>
+        
+        <a class="baixar" href="#baixar" target="_blank" rel="noopener">
           <span class="icone" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m6.5 10.5 5.5 5.5 5.5-5.5"/><path d="M4 20.5h16"/></svg>
           </span>
           <span>
             <span class="titulo">Baixar para Android</span>
-            <span class="detalhe" style="display:block">1.0.16 · 34,2 MB · APK</span>
+            <span class="detalhe" style="display:block">1.0.19 · 34,4 MB · APK</span>
           </span>
         </a>
 
@@ -503,6 +514,13 @@
 
 <script>
   (function () {
+    var ua = navigator.userAgent || '';
+    if (/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)) {
+      var aviso = document.getElementById('aviso-instagram');
+      if (aviso) aviso.style.display = 'block';
+    }
+  })();
+  (function () {
     var botao = document.getElementById('botao-poder');
     var rotulo = document.getElementById('rotulo-poder');
     var status = document.getElementById('status');
@@ -528,7 +546,7 @@
     var fundoCartao = document.getElementById('fundo-cartao');
     var botaoContinuar = document.getElementById('botao-continuar');
     var cartaoObrigado = document.getElementById('cartao-obrigado');
-    var TAMANHO_ESPERADO = 35833753; /* bytes do APK wnet 1.0.16 da release v1.0.16 */
+    var TAMANHO_ESPERADO = 36022123; /* bytes do APK wnet 1.0.19 */
     var baixando = false;
     var urlArquivo = null;
     var arquivoEntregue = false;
@@ -589,7 +607,7 @@
         botoes[i].removeAttribute('aria-disabled');
         botoes[i].style.setProperty('--progresso', 0);
         botoes[i].querySelector('.titulo').textContent = 'Baixar para Android';
-        botoes[i].querySelector('.detalhe').textContent = '1.0.16 · 34,2 MB · APK';
+        botoes[i].querySelector('.detalhe').textContent = '1.0.19 · 34,4 MB · APK';
       }
       aviso.innerHTML = 'Não consegui baixar por aqui. <a href="' + linkReserva +
         '" target="_blank" rel="noopener">Toque aqui para baixar pelo link direto</a> e depois abra o arquivo para instalar.';
@@ -598,8 +616,8 @@
     /* O APK está neste mesmo site, em 24 partes de texto (base64).
        Buscar da mesma origem evita o bloqueio CORS da release e mantém
        TUDO na mesma tela, com progresso real na bordinha do botão. */
-    var PARTES = ['apk-parte-01.b64', 'apk-parte-02.b64', 'apk-parte-03.b64', 'apk-parte-04.b64', 'apk-parte-05.b64', 'apk-parte-06.b64', 'apk-parte-07.b64', 'apk-parte-08.b64', 'apk-parte-09.b64', 'apk-parte-10.b64', 'apk-parte-11.b64', 'apk-parte-12.b64', 'apk-parte-13.b64', 'apk-parte-14.b64', 'apk-parte-15.b64', 'apk-parte-16.b64', 'apk-parte-17.b64', 'apk-parte-18.b64', 'apk-parte-19.b64', 'apk-parte-20.b64', 'apk-parte-21.b64', 'apk-parte-22.b64', 'apk-parte-23.b64', 'apk-parte-24.b64'];
-    var TOTAL_B64 = 47778340; /* soma dos tamanhos das 24 partes */
+    var PARTES = ['apk119-parte-01.b64', 'apk119-parte-02.b64', 'apk119-parte-03.b64', 'apk119-parte-04.b64', 'apk119-parte-05.b64', 'apk119-parte-06.b64', 'apk119-parte-07.b64', 'apk119-parte-08.b64', 'apk119-parte-09.b64', 'apk119-parte-10.b64', 'apk119-parte-11.b64', 'apk119-parte-12.b64', 'apk119-parte-13.b64', 'apk119-parte-14.b64', 'apk119-parte-15.b64', 'apk119-parte-16.b64', 'apk119-parte-17.b64', 'apk119-parte-18.b64', 'apk119-parte-19.b64', 'apk119-parte-20.b64', 'apk119-parte-21.b64', 'apk119-parte-22.b64', 'apk119-parte-23.b64', 'apk119-parte-24.b64', 'apk119-parte-25.b64'];
+    var TOTAL_B64 = 48029500; /* soma dos tamanhos das 25 partes */
 
     function baixarPartes() {
       var textos = [];
