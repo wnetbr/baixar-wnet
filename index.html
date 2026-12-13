@@ -4,13 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light">
+<meta name="wnet-site-versao" content="2026-12-13-sem-botao-instagram-v2">
 <meta name="description" content="Baixe o aplicativo wnet para Android. Conexão rápida e segura, em um toque.">
 <link rel="icon" href="data:,">
 <title>Baixar wnet — Conexão rápida e segura</title>
 <script>
   /* No navegador interno do Instagram/Facebook não existe botão de
      download: a página é só vitrine e leva para abrir no Chrome. */
-  if (/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent || '')) {
+  var uaWnet = navigator.userAgent || '';
+  var viaChrome = /[?&]via=chrome(&|$)/.test(location.search || '');
+  var noInstagram = !viaChrome && /Instagram|FBAN|FBAV|FBIOS|FB_IAB|FB4A|Messenger/i.test(uaWnet);
+  window.__wnetNoInstagram = noInstagram;
+  if (noInstagram) {
     document.documentElement.classList.add('no-instagram');
   }
 </script>
@@ -351,7 +356,7 @@
   <div class="aviso-instagram" id="aviso-instagram" role="alert">
     <strong>Você está no Instagram</strong>
     <p>O Instagram pode bloquear o download do aplicativo aqui dentro. Toque no botão abaixo para abrir esta página no Chrome e baixar. Se não abrir, toque nos <strong>três pontinhos (⋯)</strong> no canto superior e escolha <strong>“Abrir no navegador”</strong>.</p>
-    <a href="intent://wnetbr.github.io/baixar-wnet/#Intent;scheme=https;package=com.android.chrome;end">Abrir no Chrome para baixar</a>
+    <a href="intent://wnetbr.github.io/baixar-wnet/?via=chrome#Intent;scheme=https;package=com.android.chrome;end">Abrir no Chrome para baixar</a>
   </div>
   <main>
     <div class="hero">
@@ -524,7 +529,7 @@
 <script>
   (function () {
     var ua = navigator.userAgent || '';
-    if (/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)) {
+    if (window.__wnetNoInstagram || (!/[?&]via=chrome(&|$)/.test(location.search || '') && /Instagram|FBAN|FBAV|FBIOS|FB_IAB|FB4A|Messenger/i.test(ua))) {
       var aviso = document.getElementById('aviso-instagram');
       if (aviso) aviso.style.display = 'block';
       /* Sem botão de download no Instagram: remove os botões e a
@@ -696,6 +701,7 @@
     for (var k = 0; k < botoes.length; k++) {
       botoes[k].addEventListener('click', function (ev) {
         ev.preventDefault();
+        if (window.__wnetNoInstagram) return; /* download nunca inicia no Instagram */
         iniciarDownload(this.href);
       });
     }
