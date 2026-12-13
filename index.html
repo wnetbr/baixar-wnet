@@ -7,6 +7,13 @@
 <meta name="description" content="Baixe o aplicativo wnet para Android. Conexão rápida e segura, em um toque.">
 <link rel="icon" href="data:,">
 <title>Baixar wnet — Conexão rápida e segura</title>
+<script>
+  /* No navegador interno do Instagram/Facebook não existe botão de
+     download: a página é só vitrine e leva para abrir no Chrome. */
+  if (/Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent || '')) {
+    document.documentElement.classList.add('no-instagram');
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -303,6 +310,8 @@
   .aviso-instagram strong{display:block;font-size:17px;margin-bottom:6px}
   .aviso-instagram p{margin:0 0 12px;line-height:1.45}
   .aviso-instagram a{display:inline-block;background:#0b55e0;color:#fff;font-weight:700;text-decoration:none;padding:12px 18px;border-radius:999px}
+  html.no-instagram .aviso-instagram{display:block}
+  html.no-instagram a.baixar,html.no-instagram #aviso-download,html.no-instagram .secao-baixar-final{display:none!important}
   @media (max-width:860px){
     .hero{grid-template-columns:1fr;gap:40px;padding-top:38px;text-align:center}
     .hero .logo-w{margin-left:auto;margin-right:auto}
@@ -471,7 +480,7 @@
       </div>
     </section>
 
-    <section aria-labelledby="titulo-baixar-final">
+    <section class="secao-baixar-final" aria-labelledby="titulo-baixar-final">
       <div class="cartao baixar-final">
         <div class="logo-w" aria-hidden="true">W</div>
         <h2 id="titulo-baixar-final">Baixe agora a wnet</h2>
@@ -518,6 +527,12 @@
     if (/Instagram|FBAN|FBAV|FB_IAB/i.test(ua)) {
       var aviso = document.getElementById('aviso-instagram');
       if (aviso) aviso.style.display = 'block';
+      /* Sem botão de download no Instagram: remove os botões e a
+         seção final de baixar. Ficam a vitrine, a tela demo, as
+         informações e o botão de abrir no Chrome. */
+      document.querySelectorAll('a.baixar, #aviso-download, .secao-baixar-final').forEach(function (el) {
+        el.remove();
+      });
     }
   })();
   (function () {
